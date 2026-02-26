@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>RouteResolution.Persistence.PostgreSql</RootNamespace>
+    <AssemblyName>RouteResolution.Persistence.PostgreSql</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>1591</NoWarn>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<DebugSymbols>true</DebugSymbols>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+	</PropertyGroup>
+	
+  <ItemGroup>
+    <ProjectReference Include="..\RouteResolution.Core\RouteResolution.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Dapper + Npgsql for lightweight, high-performance PostgreSQL access -->
+    <PackageReference Include="Dapper"                                        Version="2.1.66" />
+    <PackageReference Include="Npgsql"                                        Version="9.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions"     Version="9.0.6" />
+    <PackageReference Include="Microsoft.Extensions.Options"                  Version="9.0.6" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.SqlClient"       Version="1.9.0-beta.1" />
+    <PackageReference Include="OpenTelemetry.Api"                             Version="1.12.0" />
+  </ItemGroup>
+
+</Project>

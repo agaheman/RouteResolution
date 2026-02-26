@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>RouteResolution.Core</RootNamespace>
+    <AssemblyName>RouteResolution.Core</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>1591</NoWarn>
+    <LangVersion>latest</LangVersion>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<DebugSymbols>true</DebugSymbols>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+	</PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory"           Version="9.0.6" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions"     Version="9.0.6" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions"     Version="9.0.6" />
+    <PackageReference Include="Microsoft.Extensions.Options"                  Version="9.0.6" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations"  Version="9.0.6" />
+    <PackageReference Include="OpenTelemetry"                                 Version="1.12.0" />
+    <PackageReference Include="OpenTelemetry.Api"                             Version="1.12.0" />
+  </ItemGroup>
+
+  <!-- Expose internals to the unit test project -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>RouteResolution.Core.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>
